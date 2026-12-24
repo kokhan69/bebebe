@@ -1,3 +1,6 @@
 from django.shortcuts import render
+from .models import ParkingSession
 
-# Create your views here.
+def index(request):
+    sessions = ParkingSession.objects.all()
+    return render(request, 'mainmain/index.html', {'sessions': sessions})
