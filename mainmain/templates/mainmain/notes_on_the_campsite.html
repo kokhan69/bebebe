@@ -1,0 +1,28 @@
+{% extends 'mainmain/layout.html' %}
+
+{% block title %}Записи о стоянке{% endblock %}
+
+{% block content %}
+<h1>Здравствуй, дорогой {{user.username}}!</h1>
+<p>Подумаю позже..</p>
+
+<form role="search" method="get" action="">
+    <input type="search" name="search" placeholder="Поисковик">
+    <button type="submit">Поиск</button>
+</form>
+
+{% for session in sessions %}
+<h3>{{ session.car }}</h3>
+<p>
+    Статус:
+    {% if session.is_paid %}
+    Оплачено
+    {% else %}
+    Не оплачено (долг)
+    {% endif %}
+</p>
+{% empty %}
+<p>На стоянке пока нет ни одной машины.</p>
+{% endfor %}
+
+{% endblock %}
