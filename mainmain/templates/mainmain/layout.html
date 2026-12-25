@@ -10,12 +10,11 @@
 <body>
 <header>
     <nav>
-        <a href="/">Главная</a>
-        <a href="#">Автомобили</a>
-        <a href="#">Записи о стоянке</a>
+        <a href="{% url 'index' %}">Главная</a>
+        <a href="{% url 'search' %}">Записи о стоянке</a>
 
         {% if user.is_authenticated %}
-        <a href="#">Профиль ({{ user.username }})</a>
+        <a href="{% url 'profile' %}">Профиль ({{ user.username }})</a>
         <a href="#">Выйти</a>
         {% else %}
         <a href="#">Войти</a>

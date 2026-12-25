@@ -1,0 +1,60 @@
+{% extends 'mainmain/layout.html' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<h1>Профиль: {{ user.last_name }} {{ user.first_name }} {{ user.patronymic }}</h1>
+<p>
+    Статус задолженности:
+    {% if user.outstanding_debt %}
+    Есть задолженность
+    {% else %}
+    Задолженности нет
+    {% endif %}
+</p>
+
+<details>
+    <summary><strong>Добавить запись о стоянке</strong></summary>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+</details>
+
+<h2>Мои записи о стоянке</h2>
+
+{% for session in page_obj %}
+<div>
+    <h3>{{ session.car }}</h3>
+    <p>Въезд: {{ session.entry_time|date:"d.m.Y H:i" }}</p>
+    <p>Выезд:
+        {% if session.exit_time %}
+        {{ session.exit_time|date:"d.m.Y H:i" }}
+        {% else %}
+        Ещё на стоянке
+        {% endif %}
+    </p>
+    <p>Стоимость: {{ session.price }} руб. |
+        Скидка: {% if session.is_discount %}Есть{% else %}Нет{% endif %} |
+        Оплата: {% if session.is_paid %}Оплачено{% else %}Не оплачено{% endif %}
+    </p>
+</div>
+<hr>
+{% empty %}
+<p>У вас пока нет записей о стоянке.</p>
+{% endfor %}
+
+<div>
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+    {% endif %}
+
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Вперёд</a>
+    {% endif %}
+</div>
+
+{% endblock %}
